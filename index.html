@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シンプルクリックカウンター</title>
+    <style>
+        /* CSS: デザインを整える */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .counter-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #count {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        /* クリックボタン */
+        #btn-increment {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #btn-increment:hover {
+            background-color: #0056b3;
+        }
+
+        #btn-increment:active {
+            transform: scale(0.95);
+        }
+
+        /* リセットボタン */
+        #btn-reset {
+            background-color: #6c757d;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        #btn-reset:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="counter-card">
+        <h1>クリックカウンター</h1>
+        <!-- 数字を表示する場所 -->
+        <span id="count">0</span>
+
+        <div class="button-group">
+            <button id="btn-increment">クリック！</button>
+            <button id="btn-reset">リセット</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: 動きをつける
+        
+        // 1. 必要な要素を読み込む
+        const countDisplay = document.getElementById('count');
+        const incrementBtn = document.getElementById('btn-increment');
+        const resetBtn = document.getElementById('btn-reset');
+
+        // 2. カウントの状態を保持する変数を定義
+        let count = 0;
+
+        // 3. クリックした時の処理
+        incrementBtn.addEventListener('click', () => {
+            count++; // 数値を1増やす
+            countDisplay.textContent = count; // 画面の表示を更新
+        });
+
+        // 4. リセットした時の処理
+        resetBtn.addEventListener('click', () => {
+            count = 0; // 数値を0に戻す
+            countDisplay.textContent = count; // 画面の表示を更新
+        });
+    </script>
+
+</body>
+</html>
